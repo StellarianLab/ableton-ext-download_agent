@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JDownloader 2 Not Running</title>
+  <script>
+    function send(message) {
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.live) {
+        window.webkit.messageHandlers.live.postMessage(message);
+      } else if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.postMessage(message);
+      }
+    }
+
+    function launch() {
+      send({ method: 'close_and_send', params: [JSON.stringify({ action: 'launch' })] });
+    }
+
+    function cancel() {
+      send({ method: 'close_and_send', params: [JSON.stringify({ action: 'cancel' })] });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') cancel();
+        if (e.key === 'Enter') launch();
+      });
+    });
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    button { font: inherit; }
+
+    html {
+      background-color: hsl(0, 0%, 21%);
+      color: hsl(0, 0%, 71%);
+      font-family: "AbletonSansSmall", sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      height: 100%;
+    }
+
+    body {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5em;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75em;
+      width: 100%;
+    }
+
+    .title {
+      color: hsl(0, 0%, 71%);
+      font-size: 1.05em;
+    }
+
+    .hint {
+      color: hsl(0, 0%, 41%);
+      font-size: 0.95em;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 0.5em;
+      justify-content: flex-end;
+      margin-top: 0.25em;
+    }
+
+    .alx-button {
+      font-size: 1rem;
+      line-height: 1;
+      background-color: hsl(0, 0%, 16%);
+      color: hsl(0, 0%, 71%);
+      border: 1px solid hsl(0, 0%, 7%);
+      height: 20px;
+      padding: 0 1em;
+      border-radius: 1em;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .alx-button:hover { background-color: hsl(0, 0%, 19%); }
+    .alx-button:active {
+      color: hsl(0, 0%, 7%);
+      background-color: hsl(31, 100%, 67%);
+    }
+    .alx-button:focus { outline: 2px solid hsl(0, 0%, 41%); }
+
+    .alx-button--primary {
+      background-color: hsl(31, 100%, 67%);
+      color: hsl(0, 0%, 7%);
+      border-color: hsl(31, 80%, 50%);
+    }
+    .alx-button--primary:hover { background-color: hsl(31, 100%, 72%); }
+    .alx-button--primary:active { background-color: hsl(31, 100%, 60%); }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <span class="title">JDownloader 2 is not running</span>
+    <span class="hint">Launch JD2 to continue, or check that the deprecated API is enabled:<br>
+      Settings → Advanced → search "deprecated" → deprecatedapienabled = true
+    </span>
+    <div class="buttons">
+      <button class="alx-button" onclick="cancel()">Cancel</button>
+      <button class="alx-button alx-button--primary" onclick="launch()">Launch JD2</button>
+    </div>
+  </div>
+</body>
+</html>
