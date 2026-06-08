@@ -82,6 +82,33 @@ interface DlLink {
 
 // ── Public API ────────────────────────────────────────────────────────────────
 
+export async function launchJd2(): Promise<void> {
+  const { execFile } = await import("node:child_process");
+  const { promisify } = await import("node:util");
+  const exec = promisify(execFile);
+
+  if (process.platform === "darwin") {
+    await exec("open", ["-a", "JDownloader 2"]);
+  } else if (process.platform === "win32") {
+    const candidates = [
+      "C:\\Program Files (x86)\\JDownloader 2.0\\JDownloader2.exe",
+      "C:\\Program Files\\JDownloader 2.0\\JDownloader2.exe",
+    ];
+    for (const p of candidates) {
+      try {
+        await exec(p, []);
+        return;
+      } catch {
+        // try next candidate
+      }
+    }
+    throw new Error("Could not find JDownloader 2 executable. Launch it manually.");
+  } else {
+    // Linux fallback — JD2 installs itself as JDownloader2 in PATH on most distros
+    await exec("sh", ["-c", "JDownloader2 &"]);
+  }
+}
+
 export async function isRunning(): Promise<boolean> {
   try {
     const res = await fetch(`${BASE}/jdcheck.js`);

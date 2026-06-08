@@ -1,9 +1,9 @@
 {
-  "name": "jdownloader-bridge",
-  "version": "0.1.0",
+  "name": "ableton-ext-download_helper",
+  "version": "1.0.0",
   "description": "Download audio from URLs via JDownloader 2 directly into Ableton Live",
   "license": "ISC",
-  "author": "",
+  "author": "Stellarian",
   "type": "module",
   "main": "dist/extension.js",
   "scripts": {
